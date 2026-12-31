@@ -1,0 +1,133 @@
+name: Build plugin jar
+
+# Builds SosStats-1.0.0.jar for Paper 1.21.11 / Java 21 and uploads it as an
+# artifact. Pushing a tag like v1.0.0 also attaches the jar to a GitHub Release.
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write # attach the jar to a release on tag pushes
+
+concurrency:
+  group: build-jar-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build jar (Java 21)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      # ------------------------------------------------------------------
+      # Primary: official Maven build against paper-api
+      # ------------------------------------------------------------------
+      - name: Build with Maven
+        id: maven
+        continue-on-error: true
+        run: mvn -B --no-transfer-progress -f plugin/pom.xml package
+
+      # ------------------------------------------------------------------
+      # Fallback: if paper-api can't be resolved (version not on the repo
+      # yet), compile against the checked-in API stubs with the Eclipse
+      # compiler. Produces an equivalent jar.
+      # ------------------------------------------------------------------
+      - name: Fallback build (offline / ECJ)
+        id: offline
+        if: steps.maven.outcome == 'failure'
+        run: |
+          echo "::warning::Maven build failed — falling back to the offline ECJ build"
+          curl -fsSL -o "$RUNNER_TEMP/ecj.jar" \
+            https://repo1.maven.org/maven2/org/eclipse/jdt/ecj/3.45.0/ecj-3.45.0.jar
+          bash plugin/build-offline.sh "$RUNNER_TEMP/ecj.jar"
+
+      - name: Collect jar
+        run: |
+          set -euo pipefail
+          mkdir -p plugin/dist
+          if [ -f plugin/target/SosStats-1.0.0.jar ]; then
+            cp plugin/target/SosStats-1.0.0.jar plugin/dist/SosStats-1.0.0.jar
+            echo "source=maven" >> "$GITHUB_OUTPUT"
+          fi
+          test -f plugin/dist/SosStats-1.0.0.jar || { echo "::error::No jar produced"; exit 1; }
+        id: collect
+
+      - name: Verify jar
+        run: |
+          set -euo pipefail
+          JAR=plugin/dist/SosStats-1.0.0.jar
+          echo "### Jar verification" >> "$GITHUB_STEP_SUMMARY"
+          unzip -l "$JAR"
+
+          python3 - "$JAR" <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import sys, zipfile
+          jar = sys.argv[1]
+          z = zipfile.ZipFile(jar)
+          names = z.namelist()
+
+          required = ["plugin.yml", "config.yml", "gg/mcsh/sos/stats/SosStatsPlugin.class"]
+          missing = [n for n in required if n not in names]
+          assert not missing, f"missing entries: {missing}"
+
+          yml = z.read("plugin.yml").decode()
+          assert "name: SosStats" in yml, "plugin.yml has wrong name"
+          assert "api-version: '1.21'" in yml, "plugin.yml api-version is not 1.21"
+          assert "${project.version}" not in yml, "plugin.yml version was not injected"
+          assert "version: 1.0.0" in yml, "plugin.yml version is not 1.0.0"
+
+          index = next(i for i, n in enumerate(names) if n == "gg/mcsh/sos/stats/SosStatsPlugin.class")
+          info = z.infolist()[index]
+          import io
+          data = z.read(info.filename)
+          major = int.from_bytes(data[6:8], "big")
+          assert major == 65, f"bytecode major {major}, expected 65 (Java 21)"
+
+          print(f"✅ entries: {len(names)}")
+          print(f"✅ plugin.yml: version 1.0.0, api-version 1.21")
+          print(f"✅ bytecode major {major} (Java 21)")
+          print(f"✅ size: {len(open(jar,'rb').read())} bytes")
+          PY
+
+          sha256sum "$JAR" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SosStats-1.0.0
+          path: plugin/dist/SosStats-1.0.0.jar
+          if-no-files-found: error
+          retention-days: 90
+
+      # ------------------------------------------------------------------
+      # Releases: tag push (v1.0.0) publishes a downloadable jar
+      # ------------------------------------------------------------------
+      - name: Publish release asset
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: plugin/dist/SosStats-1.0.0.jar
+          name: SosStats ${{ github.ref_name }}
+          body: |
+            SosStats plugin jar — Paper **1.21.11**, Java 21 (`api-version: '1.21'`).
+
+            **Install:** drop `SosStats-1.0.0.jar` into `plugins/`, start the server,
+            then set `api-url` + `secret` in `plugins/SosStats/config.yml` and run
+            `/sosstats reload`.
+
+            See `plugin/README.md` for the Cloudflare Worker setup.
+          fail_on_unmatched_files: true
