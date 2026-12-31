@@ -64,6 +64,35 @@ Every IP on the page (hero, buttons, footer, page title) updates automatically.
 | `tests/smoke.cjs` | jsdom smoke test for the live-stats wiring |
 | `assets/` | Logo, favicon, hero + mode artwork |
 
+## Building the plugin jar
+
+The prebuilt jar lives in `plugin/dist/SosStats-1.0.0.jar`. To rebuild:
+
+```bash
+cd plugin && mvn package          # official build against paper-api
+```
+
+Or without Maven:
+
+```bash
+./plugin/build-offline.sh /path/to/ecj.jar
+```
+
+### Automatic builds (GitHub Actions)
+
+`.github/workflows/build-jar.yml` runs on every push to `main` and every PR:
+
+1. builds with **Maven** against `paper-api` 1.21.11 on JDK 21
+2. if that fails (version not published yet), falls back to the **ECJ offline build**
+3. verifies the jar — required entries, `api-version: '1.21'`, `version: 1.0.0`, **bytecode major 65**
+4. uploads `SosStats-1.0.0.jar` as a downloadable artifact
+
+Push a tag to also publish a GitHub Release with the jar attached:
+
+```bash
+git tag v1.0.0 && git push origin v1.0.0
+```
+
 ## Tests
 
 ```bash
