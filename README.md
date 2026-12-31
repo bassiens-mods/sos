@@ -60,6 +60,7 @@ Every IP on the page (hero, buttons, footer, page title) updates automatically.
 | `script.js` | UI — copy IP, nav, counters, scroll reveal, leaderboard |
 | `worker/` | Cloudflare Worker: `/ingest`, `/stats`, uptime cron |
 | `plugin/` | Paper plugin: pushes real per-mode numbers + leaderboards |
+| `plugin/dist/SosStats-1.0.0.jar` | **Ready-to-use plugin jar** (Java 21, Paper 1.21.11) |
 | `tests/smoke.cjs` | jsdom smoke test for the live-stats wiring |
 | `assets/` | Logo, favicon, hero + mode artwork |
 
