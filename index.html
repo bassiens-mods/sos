@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOS — Diamond SMP FFA | sos.mcsh.gg</title>
+  <meta name="description" content="SOS is a Diamond SMP FFA server with two game modes: Sword Arena (no elytra) and Elytra FFA maps. No teams, no safe zones. Join at sos.mcsh.gg — Java &amp; Bedrock." />
+  <meta property="og:title" content="SOS — Diamond SMP FFA" />
+  <meta property="og:description" content="Two ways to fight: Sword Arena (no elytra) and Elytra FFA maps. Join sos.mcsh.gg" />
+  <meta property="og:image" content="assets/hero.jpg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SOS" />
+  <meta name="theme-color" content="#0b100b" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===== NAV ===== -->
+  <header class="nav" id="nav">
+    <div class="wrap nav-inner">
+      <a href="#top" class="logo" aria-label="SOS home">
+        <img src="assets/logo-mark.png" alt="SOS" class="logo-img" width="760" height="271" />
+        <span class="logo-tag">FFA</span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Main">
+        <a href="#modes">Game modes</a>
+        <a href="#maps">Maps</a>
+        <a href="#how">How to join</a>
+        <a href="#leaderboard">Leaderboard</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <span class="players-pill" title="Players online"><span class="dot"></span><span id="navPlayers">248</span> online</span>
+        <button class="btn btn-primary btn-sm copy-ip" type="button">Join Now</button>
+        <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="top">
+    <div class="hero-bg" aria-hidden="true">
+      <img src="assets/hero.jpg" alt="" />
+      <div class="hero-shade"></div>
+      <div class="hero-grid"></div>
+    </div>
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="badge"><span class="dot"></span> Diamond SMP — Season 1 is LIVE</p>
+        <h1 class="hero-h1">
+          <img src="assets/logo-mark.png" alt="SOS" class="h1-logo" width="760" height="271" />
+          <span class="h1-ffa">FFA</span>
+        </h1>
+        <p class="hero-sub">A Diamond SMP built for one thing: fighting. Two game modes — pick the <strong>Sword Arena</strong>, where elytra is switched off and it's pure blade work, or take on the <strong>Elytra FFA maps</strong> where the fight goes vertical. No teams. No safe zones. Just you.</p>
+
+        <div class="ip-box" role="group" aria-label="Server IP">
+          <div class="ip-label"><span class="dot"></span> Server IP</div>
+          <code class="ip-value" data-server-ip>sos.mcsh.gg</code>
+          <button class="btn btn-primary copy-ip" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span class="copy-label">Copy IP</span>
+          </button>
+        </div>
+        <p class="ip-hint">Java 1.20+ &amp; Bedrock (PE / Console / Windows) — click to copy, paste in Minecraft.</p>
+
+        <div class="hero-ctas">
+          <a class="btn btn-ghost" href="#modes">Choose a game mode ↓</a>
+          <a class="btn btn-ghost" href="#how">How to join</a>
+        </div>
+
+        <ul class="hero-stats">
+          <li><strong><span data-count="248">0</span></strong><span>players online</span></li>
+          <li><strong>2</strong><span>game modes</span></li>
+          <li><strong><span data-count="8">0</span></strong><span>maps</span></li>
+          <li><strong>99.9%</strong><span>uptime</span></li>
+        </ul>
+      </div>
+
+      <aside class="hero-card" aria-label="Live server card">
+        <div class="hero-card-head">
+          <span class="dot"></span> LIVE — <span id="cardPlayers">248</span> / 500 players
+          <span class="ping">14 ms</span>
+        </div>
+        <div class="meter" aria-hidden="true"><span id="meterFill" style="width:50%"></span></div>
+        <div class="mode-split">
+          <div><b>142</b><span>Sword Arena</span></div>
+          <div><b>106</b><span>Elytra FFA</span></div>
+        </div>
+        <ul class="feed" id="feed">
+          <li><b>xXShadowXx</b> is on a <b class="gold">10 killstreak</b> in Sword Arena 🔥</li>
+          <li><b>MiaBuilds</b> just wiped 4 players mid-air on Skyfall</li>
+          <li><b>StevePro99</b> took #1 on the leaderboard</li>
+          <li>🗡️ <b>Sword Arena</b> — elytra disabled, blades only</li>
+        </ul>
+        <div class="hero-card-foot">
+          <span>Version: 1.20 – 1.21</span><span>Diamond SMP</span><span>Region: EU</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===== MARQUEE ===== -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>SWORD ARENA ✦ NO ELYTRA ✦ ELYTRA FFA MAPS ✦ NO TEAMS ✦ DIAMOND SMP ✦ KILLSTREAKS ✦ JAVA + BEDROCK ✦</span>
+      <span>SWORD ARENA ✦ NO ELYTRA ✦ ELYTRA FFA MAPS ✦ NO TEAMS ✦ DIAMOND SMP ✦ KILLSTREAKS ✦ JAVA + BEDROCK ✦</span>
+    </div>
+  </div>
+
+  <!-- ===== GAME MODES ===== -->
+  <section class="section" id="modes">
+    <div class="wrap">
+      <p class="eyebrow reveal">Two ways to fight</p>
+      <h2 class="reveal">Pick your game mode.</h2>
+      <p class="section-sub reveal">Same server, same leaderboard, same zero mercy. Switch any time with <code>/mode</code> in the lobby.</p>
+
+      <div class="modes">
+        <!-- Sword Arena -->
+        <article class="mode-card mode-sword reveal">
+          <div class="mode-media">
+            <img src="assets/sword-arena.jpg" alt="Sword Arena colosseum on SOS" loading="lazy" />
+            <span class="mode-flag flag-off">Elytra: OFF</span>
+          </div>
+          <div class="mode-body">
+            <div class="mode-head">
+              <span class="mode-ico">🗡️</span>
+              <div>
+                <h3>Sword Arena</h3>
+                <p class="mode-kicker">Grounded, blade-only combat</p>
+              </div>
+            </div>
+            <p class="mode-desc">No elytra. No flying. No rockets. Just you, a sword and whoever's in front of you. Pure aim, reach and timing — the mode that separates players from tourists.</p>
+            <ul class="mode-list">
+              <li><b>Elytra disabled</b> — enforced server-side, no workarounds</li>
+              <li><b>Firework rockets disabled</b> — no sneaky flight boosts</li>
+              <li><b>Sword + shield</b> — no bows, no crystal cheese</li>
+              <li><b>Flat colosseum</b> — nowhere to run, nowhere to hide</li>
+            </ul>
+            <div class="mode-stats">
+              <span><b>142</b> playing now</span><span>3 maps</span><span>Respawn: 3s</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Elytra FFA -->
+        <article class="mode-card mode-elytra reveal">
+          <div class="mode-media">
+            <img src="assets/arena.jpg" alt="Elytra FFA sky islands map on SOS" loading="lazy" />
+            <span class="mode-flag flag-on">Elytra: ON</span>
+          </div>
+          <div class="mode-body">
+            <div class="mode-head">
+              <span class="mode-ico">🪽</span>
+              <div>
+                <h3>Elytra FFA</h3>
+                <p class="mode-kicker">Airborne combat on custom maps</p>
+              </div>
+            </div>
+            <p class="mode-desc">Rockets in hand, sky under your feet. Dogfight between floating islands, dive-bomb from above, or bait someone into a cliff. Fall and you're out — the void does half the work for you.</p>
+            <ul class="mode-list">
+              <li><b>Elytra + 64 rockets</b> — full flight, every life</li>
+              <li><b>Bow &amp; knockback sword</b> — shoot them out of the sky</li>
+              <li><b>Sky maps</b> — islands, towers and bridges to weave through</li>
+              <li><b>Fall = death</b> — one bad turn ends the fight</li>
+            </ul>
+            <div class="mode-stats">
+              <span><b>106</b> playing now</span><span>5 maps</span><span>Respawn: 5s</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="rule-strip reveal">
+        <span class="rule-badge">⚠️ Enforced</span>
+        <p><b>No elytra in the Sword Arena.</b> Elytra and firework rockets are blocked server-side — if you somehow get one in, it won't fly. Keep the sky mode to the sky maps.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MAPS ===== -->
+  <section class="section section-alt" id="maps">
+    <div class="wrap">
+      <p class="eyebrow reveal">Rotating rotation</p>
+      <h2 class="reveal">The maps you'll die on.</h2>
+      <p class="section-sub reveal">Arenas rotate every few rounds so no single map ever gets figured out.</p>
+
+      <div class="map-groups">
+        <div class="map-group reveal">
+          <h3><span class="mode-ico sm">🗡️</span> Sword Arena maps</h3>
+          <ul class="chips">
+            <li class="chip chip-sword">Colosseum</li>
+            <li class="chip chip-sword">Sand Pit</li>
+            <li class="chip chip-sword">Iron Ring</li>
+            <li class="chip chip-sword soon">+ new map soon</li>
+          </ul>
+        </div>
+        <div class="map-group reveal">
+          <h3><span class="mode-ico sm">🪽</span> Elytra FFA maps</h3>
+          <ul class="chips">
+            <li class="chip chip-elytra">Skyfall Islands</li>
+            <li class="chip chip-elytra">Cloud War</li>
+            <li class="chip chip-elytra">Void Run</li>
+            <li class="chip chip-elytra">Nether Rift</li>
+            <li class="chip chip-elytra">Storm Peaks</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note reveal">Arenas rotate every few rounds — no map ever gets figured out.</p>
+    </div>
+  </section>
+
+  <!-- ===== HOW TO JOIN ===== -->
+  <section class="section" id="how">
+    <div class="wrap">
+      <p class="eyebrow reveal">Get in the fight</p>
+      <h2 class="reveal">Join in under a minute.</h2>
+      <div class="steps">
+        <article class="step reveal">
+          <span class="step-num">1</span>
+          <h3>Copy the IP</h3>
+          <p>Hit the copy button and grab <code data-server-ip>sos.mcsh.gg</code>. That's the whole address — no port needed.</p>
+          <button class="btn btn-primary btn-sm copy-ip" type="button">Copy IP</button>
+        </article>
+        <article class="step reveal">
+          <span class="step-num">2</span>
+          <h3>Add the server</h3>
+          <p><b>Java:</b> Multiplayer → Add Server → paste the IP.<br /><b>Bedrock:</b> Play → Servers → Add Server → paste the IP, port <code>19132</code>.</p>
+        </article>
+        <article class="step reveal">
+          <span class="step-num">3</span>
+          <h3>Pick a mode &amp; fight</h3>
+          <p>In the lobby, type <code>/mode</code> and choose <b>Sword Arena</b> or <b>Elytra FFA</b>. You'll be in the fight within seconds.</p>
+        </article>
+      </div>
+      <p class="note reveal">Works on PC, Mac, Linux, PlayStation, Xbox, Switch and mobile. Version 1.20+ (Java) / latest Bedrock.</p>
+    </div>
+  </section>
+
+  <!-- ===== LEADERBOARD ===== -->
+  <section class="section section-alt" id="leaderboard">
+    <div class="wrap">
+      <p class="eyebrow reveal">Hall of fame</p>
+      <h2 class="reveal">This season's top fighters.</h2>
+      <p class="section-sub reveal">Separate boards for each mode — Season 1 resets on the 1st of every month.</p>
+
+      <div class="tabs reveal" role="tablist" aria-label="Leaderboard type">
+        <button class="tab active" data-board="sword" role="tab" aria-selected="true">🗡️ Sword Arena</button>
+        <button class="tab" data-board="elytra" role="tab" aria-selected="false">🪽 Elytra FFA</button>
+        <button class="tab" data-board="kd" role="tab" aria-selected="false">📊 Best K/D</button>
+      </div>
+
+      <div class="board reveal">
+        <table>
+          <thead><tr><th>#</th><th>Player</th><th>Mode</th><th id="boardCol">Kills</th><th>K/D</th></tr></thead>
+          <tbody id="boardBody"></tbody>
+        </table>
+      </div>
+      <p class="note reveal">Preview board — live rankings update in-game with <code>/top</code>.</p>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="section" id="faq">
+    <div class="wrap narrow">
+      <p class="eyebrow reveal">Questions</p>
+      <h2 class="reveal">Before you spawn in…</h2>
+      <div class="faq-list">
+        <details class="reveal"><summary>What's the difference between the two modes?</summary><p><b>Sword Arena</b> is ground combat with elytra switched off — swords and shields only. <b>Elytra FFA</b> is airborne combat on floating maps with elytra, rockets, bows and knockback swords. You can switch any time in the lobby with <code>/mode</code>.</p></details>
+        <details class="reveal"><summary>Can I use elytra in the Sword Arena?</summary><p>No. Elytra and firework rockets are blocked server-side in that mode, so even if you bring one in it won't work. That's the whole point — no flying, no escaping.</p></details>
+        <details class="reveal"><summary>Is SOS really free to play?</summary><p>Yes — every mode, map and event is free. The shop only sells cosmetics like trails, wings and kill effects. Nothing in the shop gives a PvP advantage.</p></details>
+        <details class="reveal"><summary>Do I keep my stuff when I die?</summary><p>Kits are given back on every respawn, so you never lose your gear for good. Stats and killstreaks drop on death, though — so a streak is always on the line.</p></details>
+        <details class="reveal"><summary>What versions are supported?</summary><p>Java Edition 1.20 and newer, plus the latest Bedrock version on console, mobile and Windows. If your game is up to date, you're good.</p></details>
+        <details class="reveal"><summary>What if I get lag or a cheater?</summary><p>Report cheaters in-game with <code>/report</code> — staff review reports daily. For lag, lower your render distance or switch region in the lobby selector.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FINAL CTA ===== -->
+  <section class="cta">
+    <div class="wrap cta-inner reveal">
+      <h2>Sword or sky.<br />Pick one and fight.</h2>
+      <p>Join <span id="ctaPlayers">248</span> players already fighting on SOS right now.</p>
+      <div class="ip-box ip-box-center">
+        <code class="ip-value" data-server-ip>sos.mcsh.gg</code>
+        <button class="btn btn-primary copy-ip" type="button"><span class="copy-label">Copy IP &amp; Join</span></button>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a href="#top" class="logo" aria-label="SOS home">
+        <img src="assets/logo-mark.png" alt="SOS" class="logo-img logo-img-lg" width="760" height="271" />
+        <span class="logo-tag">FFA</span>
+      </a>
+      <nav aria-label="Footer">
+        <a href="#modes">Game modes</a><a href="#maps">Maps</a><a href="#how">How to join</a><a href="#leaderboard">Leaderboard</a><a href="#faq">FAQ</a>
+      </nav>
+      <p>© <span id="year"></span> SOS — Not affiliated with Mojang or Microsoft. Minecraft is a trademark of Mojang Synergies AB.</p>
+      <p class="footer-ip">Server IP: <code data-server-ip>sos.mcsh.gg</code></p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">✅ IP copied — see you in-game!</div>
+  <script src="script.js"></script>
+</body>
+</html>
