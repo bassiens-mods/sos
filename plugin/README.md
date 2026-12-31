@@ -89,5 +89,16 @@ with `/worlds` or your `bukkit.yml`.
   (or a database) — the JSON shape the website expects is tiny:
   `[{name, mode, value, kd}, ...]`.
 - Bossbar/MOTD are untouched; the plugin only reads data.
-- Built against Paper API **1.21.11** (`api-version: '1.21'`), Java 21. TPS is read
-  via the Paper API; on plain Spigot it simply reports 20.0.
+- Built against Paper API **1.21.11** (`api-version: '1.21'`) and compiled to **Java 21
+  bytecode** — since Minecraft 1.20.5 the server itself requires Java 21, so the jar
+  loads on any 1.21.x Paper/Purpur server. It will **not** load on a Java 17 runtime.
+- TPS is read via the Paper API; on plain Spigot it simply reports 20.0.
+
+## Requirements
+
+| | |
+|---|---|
+| Server | Paper / Purpur 1.21.11 (or any 1.21.x) |
+| Java runtime | **21+** (required by Minecraft since 1.20.5) |
+| Build JDK | **21+** |
+| Maven | 3.9+ |
