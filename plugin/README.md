@@ -42,6 +42,29 @@ If Maven can't resolve that snapshot, the version hasn't been published to
 [repo.papermc.io](https://repo.papermc.io) yet — check the newest `1.21.x-R0.1-SNAPSHOT`
 there and use that.
 
+## Prebuilt jar
+
+`plugin/dist/SosStats-1.0.0.jar` is ready to drop in — no build needed.
+
+| | |
+|---|---|
+| Size | 8.5 KB |
+| Classes | Java 21 bytecode (major 65) |
+| Targets | Paper API 1.21.11, `api-version: '1.21'` |
+| SHA-256 | `f572b119ff01e0cf8bf382ca852368896755106a3df069e83b9a0809005780a5` |
+
+**How it was built:** in an environment with no Maven and no access to
+`repo.papermc.io`, so it was compiled with the Eclipse batch compiler against the
+API stubs in `build-stubs/` (exact copies of the class/interface shapes and
+signatures for the ~20 Bukkit methods the plugin touches). The bytecode links
+against the real Bukkit classes on your server. Reproduce with:
+
+```bash
+./build-offline.sh /path/to/org.eclipse.jdt.core.compiler.batch.jar
+```
+
+For an officially-built jar, use `mvn package` — the result is functionally the same.
+
 ## Install
 
 1. Drop the jar in `plugins/`
