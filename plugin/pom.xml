@@ -12,7 +12,10 @@
   <description>Pushes live player counts, per-mode stats and leaderboards to the SOS website.</description>
 
   <properties>
-    <maven.compiler.release>17</maven.compiler.release>
+    <!-- Target Minecraft version. Bump this one line to move the plugin. -->
+    <paper.version>1.21.11-R0.1-SNAPSHOT</paper.version>
+    <!-- Minecraft 1.20.5+ runs on Java 21 -->
+    <maven.compiler.release>21</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
   </properties>
 
@@ -27,7 +30,7 @@
     <dependency>
       <groupId>io.papermc.paper</groupId>
       <artifactId>paper-api</artifactId>
-      <version>1.20.6-R0.1-SNAPSHOT</version>
+      <version>${paper.version}</version>
       <scope>provided</scope>
     </dependency>
   </dependencies>

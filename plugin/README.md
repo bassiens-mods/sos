@@ -14,7 +14,7 @@ No database, no dependencies — it just POSTs JSON to a Cloudflare Worker every
 
 ## Build
 
-Requires **JDK 17+** and Maven.
+Requires **JDK 21+** and Maven (Minecraft 1.20.5+ runs on Java 21).
 
 ```bash
 cd plugin
@@ -22,6 +22,25 @@ mvn package
 ```
 
 Output: `plugin/target/SosStats-1.0.0.jar`
+
+### Minecraft version
+
+The plugin targets **Paper 1.21.11**. To move it to a different release, change one
+line in `pom.xml`:
+
+```xml
+<paper.version>1.21.11-R0.1-SNAPSHOT</paper.version>
+```
+
+or without editing the file:
+
+```bash
+mvn package -Dpaper.version=1.21.11-R0.1-SNAPSHOT
+```
+
+If Maven can't resolve that snapshot, the version hasn't been published to
+[repo.papermc.io](https://repo.papermc.io) yet — check the newest `1.21.x-R0.1-SNAPSHOT`
+there and use that.
 
 ## Install
 
@@ -70,5 +89,5 @@ with `/worlds` or your `bukkit.yml`.
   (or a database) — the JSON shape the website expects is tiny:
   `[{name, mode, value, kd}, ...]`.
 - Bossbar/MOTD are untouched; the plugin only reads data.
-- Works on Paper/Purpur 1.20+. TPS is read via the Paper API; on Spigot it
-  simply reports 20.0.
+- Built against Paper API **1.21.11** (`api-version: '1.21'`), Java 21. TPS is read
+  via the Paper API; on plain Spigot it simply reports 20.0.

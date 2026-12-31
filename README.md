@@ -5,7 +5,7 @@ A single-page advertising site for **SOS**, a Diamond SMP FFA Minecraft server w
 - **Sword Arena** — grounded, blade-only combat (elytra and rockets disabled server-side)
 - **Elytra FFA** — airborne combat on floating sky maps
 
-**Server IP:** `sos.mcsh.gg` (Java 1.20+ & Bedrock)
+**Server IP:** `sos.mcsh.gg` (Java 1.21+ & Bedrock)
 
 ## Run it locally
 
