@@ -1,0 +1,14 @@
+name: SosStats
+version: ${project.version}
+main: gg.mcsh.sos.stats.SosStatsPlugin
+api-version: '1.20'
+author: SOS
+description: Pushes live player counts, per-mode stats and leaderboards to the SOS website.
+commands:
+  sosstats:
+    description: Shows the SosStats status, or reloads the config
+    usage: /sosstats [reload]
+    permission: sosstats.admin
+permissions:
+  sosstats.admin:
+    default: op

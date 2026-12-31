@@ -1,0 +1,26 @@
+# ------------------------------------------------------------------
+#  SosStats — pushes live numbers from this server to sos.mcsh.gg
+# ------------------------------------------------------------------
+
+# Your Cloudflare Worker ingest endpoint (see /worker/README.md).
+api-url: "https://REPLACE_WITH_YOUR_WORKER.workers.dev/ingest"
+
+# Must match the Worker secret:  wrangler secret put INGEST_SECRET
+secret: "REPLACE_WITH_YOUR_SECRET"
+
+# How often to push, in seconds. 60 is plenty — the site polls every 45s.
+interval-seconds: 60
+
+# How many players per leaderboard.
+leaderboard-size: 8
+
+# Log every successful push (noisy — for setup only).
+debug: false
+
+# Which world belongs to which game mode on the website.
+# Everything not listed is still counted in "online", just not in a mode.
+mode-worlds:
+  sword_arena: sword
+  colosseum: sword
+  skyfall: elytra
+  cloudwar: elytra

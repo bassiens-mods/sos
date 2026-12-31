@@ -1,10 +1,11 @@
 /* SOS — Diamond SMP FFA — site behaviour
    ============================================================
-   CHANGE YOUR SERVER IP HERE — every IP on the page updates.
+   Live server numbers live in stats.js — this file is the UI:
+   copy IP, nav, counters, scroll reveal, leaderboard.
    ============================================================ */
-const SERVER_IP = "sos.mcsh.gg";
 
-/* ---------- Apply IP everywhere ---------- */
+/* ---------- Server IP (change it here, updates everywhere) ---------- */
+const SERVER_IP = "sos.mcsh.gg";
 document.querySelectorAll("[data-server-ip]").forEach((el) => {
   el.textContent = SERVER_IP;
 });
@@ -51,23 +52,7 @@ burger.addEventListener("click", () => {
 });
 navLinks.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => navLinks.classList.remove("open")));
 
-/* ---------- Live player count (swap for a real status API later) ---------- */
-let players = 248;
-function renderPlayers() {
-  ["navPlayers", "cardPlayers", "ctaPlayers"].forEach((id) => {
-    const el = document.getElementById(id);
-    if (el) el.textContent = players;
-  });
-  const fill = document.getElementById("meterFill");
-  if (fill) fill.style.width = Math.min(100, Math.round((players / 500) * 100)) + "%";
-}
-setInterval(() => {
-  players = Math.max(180, Math.min(420, players + Math.round((Math.random() - 0.48) * 14)));
-  renderPlayers();
-}, 4000);
-renderPlayers();
-
-/* ---------- Animated counters ---------- */
+/* ---------- Animated counters (static stats like maps/modes) ---------- */
 const counters = document.querySelectorAll("[data-count]");
 const counterObs = new IntersectionObserver(
   (entries) => {
@@ -101,8 +86,10 @@ const revealObs = new IntersectionObserver(
 );
 document.querySelectorAll(".reveal").forEach((el) => revealObs.observe(el));
 
-/* ---------- Leaderboard ---------- */
-const BOARDS = {
+/* ---------- Leaderboard ----------
+   Uses real data from the Worker/plugin when available
+   (window.SOS_LIVE.boards), otherwise clearly-labelled sample data. */
+const SAMPLE_BOARDS = {
   sword: {
     col: "Sword Arena kills",
     rows: [
@@ -143,24 +130,47 @@ const BOARDS = {
     ],
   },
 };
+
 const boardBody = document.getElementById("boardBody");
 const boardCol = document.getElementById("boardCol");
+const boardNote = document.getElementById("boardNote");
+let currentBoard = "sword";
+
+function liveBoards() {
+  return (window.SOS_LIVE && window.SOS_LIVE.boards) || null;
+}
+
 function renderBoard(key) {
-  const board = BOARDS[key];
-  boardCol.textContent = board.col;
-  boardBody.innerHTML = board.rows
+  currentBoard = key;
+  const live = liveBoards();
+  const usingLive = live && Array.isArray(live[key]) && live[key].length;
+
+  const source = usingLive
+    ? { col: SAMPLE_BOARDS[key].col, rows: live[key].map((r) => [r.name, r.mode || "—", r.value, r.kd ?? "—"]) }
+    : SAMPLE_BOARDS[key];
+
+  boardCol.textContent = source.col;
+  boardBody.innerHTML = source.rows
     .map(
       ([name, mode, stat, kd], i) => `
       <tr>
         <td class="rank rank-${i + 1}">${i + 1}</td>
-        <td><span class="avatar">${name[0].toUpperCase()}</span><b>${name}</b></td>
-        <td><span class="kit-tag is-${mode.toLowerCase()}">${mode}</span></td>
+        <td><span class="avatar">${String(name)[0].toUpperCase()}</span><b>${name}</b></td>
+        <td><span class="kit-tag is-${String(mode).toLowerCase()}">${mode}</span></td>
         <td><b>${stat}</b></td>
         <td>${kd}</td>
       </tr>`
     )
     .join("");
+
+  if (boardNote) {
+    boardNote.innerHTML = usingLive
+      ? 'Live board — straight from the server. Full rankings in-game with <code>/top</code>.'
+      : 'Sample data — real rankings in-game with <code>/top</code>.';
+    boardNote.classList.toggle("is-sample", !usingLive);
+  }
 }
+
 document.querySelectorAll(".tab").forEach((tab) =>
   tab.addEventListener("click", () => {
     document.querySelectorAll(".tab").forEach((t) => {
@@ -171,6 +181,9 @@ document.querySelectorAll(".tab").forEach((tab) =>
   })
 );
 renderBoard("sword");
+
+/* Re-render when fresh stats arrive (stats.js fires this) */
+window.addEventListener("sosstats", () => renderBoard(currentBoard));
 
 /* ---------- Footer year ---------- */
 document.getElementById("year").textContent = new Date().getFullYear();

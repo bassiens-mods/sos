@@ -33,7 +33,7 @@
         <a href="#faq">FAQ</a>
       </nav>
       <div class="nav-actions">
-        <span class="players-pill" title="Players online"><span class="dot"></span><span id="navPlayers">248</span> online</span>
+        <span class="players-pill" id="playersPill" title="Players online" hidden><span class="dot"></span><span id="navPlayers">—</span> online</span>
         <button class="btn btn-primary btn-sm copy-ip" type="button">Join Now</button>
         <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
       </div>
@@ -73,29 +73,24 @@
         </div>
 
         <ul class="hero-stats">
-          <li><strong><span data-count="248">0</span></strong><span>players online</span></li>
+          <li><strong id="heroOnline">—</strong><span id="heroOnlineLabel">players online</span></li>
           <li><strong>2</strong><span>game modes</span></li>
           <li><strong><span data-count="8">0</span></strong><span>maps</span></li>
-          <li><strong>99.9%</strong><span>uptime</span></li>
+          <li><strong id="heroUptime">24/7</strong><span>uptime</span></li>
         </ul>
       </div>
 
       <aside class="hero-card" aria-label="Live server card">
         <div class="hero-card-head">
-          <span class="dot"></span> LIVE — <span id="cardPlayers">248</span> / 500 players
+          <span class="dot"></span> <span id="cardStatus">Checking…</span> — <span id="cardPlayers">—</span> / <span id="cardMax">—</span> players
           <span class="ping">14 ms</span>
         </div>
         <div class="meter" aria-hidden="true"><span id="meterFill" style="width:50%"></span></div>
-        <div class="mode-split">
-          <div><b>142</b><span>Sword Arena</span></div>
-          <div><b>106</b><span>Elytra FFA</span></div>
+        <div class="mode-split" id="modeSplit" hidden>
+          <div><b id="swordCount">0</b><span>Sword Arena</span></div>
+          <div><b id="elytraCount">0</b><span>Elytra FFA</span></div>
         </div>
-        <ul class="feed" id="feed">
-          <li><b>xXShadowXx</b> is on a <b class="gold">10 killstreak</b> in Sword Arena 🔥</li>
-          <li><b>MiaBuilds</b> just wiped 4 players mid-air on Skyfall</li>
-          <li><b>StevePro99</b> took #1 on the leaderboard</li>
-          <li>🗡️ <b>Sword Arena</b> — elytra disabled, blades only</li>
-        </ul>
+        <ul class="feed" id="feed"></ul>
         <div class="hero-card-foot">
           <span>Version: 1.20 – 1.21</span><span>Diamond SMP</span><span>Region: EU</span>
         </div>
@@ -259,7 +254,7 @@
           <tbody id="boardBody"></tbody>
         </table>
       </div>
-      <p class="note reveal">Preview board — live rankings update in-game with <code>/top</code>.</p>
+      <p class="note reveal" id="boardNote">Sample data — live rankings in-game with <code>/top</code>.</p>
     </div>
   </section>
 
@@ -283,7 +278,7 @@
   <section class="cta">
     <div class="wrap cta-inner reveal">
       <h2>Sword or sky.<br />Pick one and fight.</h2>
-      <p>Join <span id="ctaPlayers">248</span> players already fighting on SOS right now.</p>
+      <p id="ctaLine">Join the fight on SOS right now.</p>
       <div class="ip-box ip-box-center">
         <code class="ip-value" data-server-ip>sos.mcsh.gg</code>
         <button class="btn btn-primary copy-ip" type="button"><span class="copy-label">Copy IP &amp; Join</span></button>
@@ -308,6 +303,7 @@
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite">✅ IP copied — see you in-game!</div>
+  <script src="stats.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
