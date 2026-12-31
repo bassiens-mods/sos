@@ -5,7 +5,7 @@ A single-page advertising site for **SOS**, a Diamond SMP FFA Minecraft server w
 - **Sword Arena** — grounded, blade-only combat (elytra and rockets disabled server-side)
 - **Elytra FFA** — airborne combat on floating sky maps
 
-**Server IP:** `sos.mcsh.gg` (Java 1.20+ & Bedrock)
+**Server IP:** `sos.mcsh.gg` (Java 1.21+ & Bedrock)
 
 ## Run it locally
 
@@ -14,37 +14,66 @@ python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
-Or just open `index.html` in a browser — no build step needed.
+No build step, no dependencies. Plain HTML/CSS/JS.
+
+## Live stats — no more fake numbers
+
+The site shows **real** player counts. Three levels, pick how far you want to go:
+
+| Setup | What you get |
+|---|---|
+| **Nothing** (default) | Total players online via public status APIs. Works immediately |
+| **Cloudflare Worker** (`worker/`) | + real uptime %, cached stats, safe ingest endpoint |
+| **Worker + plugin** (`worker/` + `plugin/`) | + per-mode counts (Sword vs Elytra), TPS, live leaderboards |
+
+```
+Paper plugin ──POST /ingest (secret)──▶ Worker ──KV──▶ GET /stats ──▶ stats.js ──▶ the page
+Uptime cron  ──every 5 min────────────▶ Worker ──KV──▶ (30-day uptime %)
+```
+
+**If every source fails, the site hides the numbers.** It never invents players.
+`stats.js` shows "—" and a mode fact list instead of a fake count.
+
+### Turn on the full pipeline
+
+1. Deploy the Worker → [`worker/README.md`](worker/README.md)
+2. Paste its `/stats` URL into `proxyUrl` at the top of **`stats.js`**
+3. Build + install the plugin → [`plugin/README.md`](plugin/README.md)
 
 ## Change the server IP
 
-Edit one line at the top of `script.js`:
+One line at the top of `script.js`:
 
 ```js
 const SERVER_IP = "sos.mcsh.gg";
 ```
 
-Every IP shown on the page (hero, join buttons, footer, page title) updates automatically.
+Every IP on the page (hero, buttons, footer, page title) updates automatically.
 
 ## Files
 
 | File | What it is |
 |---|---|
 | `index.html` | Page structure — hero, game modes, maps, how-to-join, leaderboard, FAQ |
-| `styles.css` | All styling (dark Minecraft theme, responsive) |
-| `script.js` | Copy-IP button, mode leaderboard tabs, live player counter |
-| `assets/logo-mark.png` | SOS logo, transparent background — nav, hero, footer |
-| `assets/logo-new.png` | Original full-size logo source (kept for re-exports) |
-| `assets/favicon.png` | Favicon (green SOS on dark rounded square) |
-| `assets/hero.jpg` | Hero background artwork |
-| `assets/sword-arena.jpg` | Sword Arena mode card image |
-| `assets/arena.jpg` | Arena banner artwork |
+| `styles.css` | All styling (dark Minecraft theme, gold = Sword, cyan = Elytra) |
+| `stats.js` | Live data layer — Worker + public API fallback, honest "unknown" states |
+| `script.js` | UI — copy IP, nav, counters, scroll reveal, leaderboard |
+| `worker/` | Cloudflare Worker: `/ingest`, `/stats`, uptime cron |
+| `plugin/` | Paper plugin: pushes real per-mode numbers + leaderboards |
+| `tests/smoke.cjs` | jsdom smoke test for the live-stats wiring |
+| `assets/` | Logo, favicon, hero + mode artwork |
 
-## Swapping images
+## Tests
 
-Drop a new file over `assets/hero.jpg` (top background), `assets/sword-arena.jpg` (Sword Arena card), `assets/arena.jpg` (Elytra FFA card) or `assets/logo-mark.png` (logo — keep it a transparent PNG). Keep the same filenames and nothing else needs changing.
+```bash
+npm i -D jsdom
+node tests/smoke.cjs
+```
+
+Covers three cases: Worker returns data, everything unreachable, public-API fallback.
 
 ## Notes
 
-- Player count and leaderboard are demo data — swap in a real server-status API (e.g. `api.mcsrvstat.us`) in `script.js` when the server is live.
-- Replace `assets/hero.jpg` / `assets/arena.jpg` with your own screenshots anytime.
+- Leaderboard falls back to clearly-labelled **sample data** until the plugin feeds it real boards.
+- Map names in the Maps section are placeholders — swap for your real ones.
+- Images are AI-generated placeholders — replace with real screenshots.
